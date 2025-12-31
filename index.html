@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>帕鲁祝您2026暴富</title>
+    <style>
+        /* --- 全局设置 --- */
+        :root {
+            --primary-color: #FFD700; /* 金色 */
+            --secondary-color: #00f7ff; /* 霓虹蓝 */
+            --bg-color: #0a0a0a;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: var(--bg-color);
+            /* 使用更粗犷的字体以增强视觉冲击力 */
+            font-family: 'Arial Black', 'Heiti SC', 'Microsoft YaHei', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* --- 背景 Canvas --- */
+        #canvas-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none; /* 让鼠标事件穿透到下层 */
+        }
+
+        /* --- 主体内容容器 --- */
+        .content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            perspective: 1000px;
+            padding: 20px; /* 增加内边距防止文字贴边 */
+        }
+
+        /* --- 炫酷文字特效 --- */
+        .glitch-title {
+            /* 文字变长，稍微调整字体大小范围，确保在小屏和大屏都合适 */
+            font-size: clamp(2rem, 6vw, 6rem); 
+            font-weight: 900;
+            color: #fff;
+            position: relative;
+            text-transform: uppercase;
+            letter-spacing: 0.05em; /* 字间距稍微调小一点 */
+            margin: 0;
+            /* 初始状态：霓虹呼吸效果 */
+            text-shadow: 
+                0 0 10px var(--primary-color),
+                0 0 20px var(--primary-color),
+                0 0 40px var(--primary-color),
+                0 0 80px var(--primary-color);
+            animation: neon-pulse 2s infinite alternate;
+            cursor: pointer;
+            user-select: none;
+            white-space: nowrap; /* 防止文字换行 */
+        }
+
+        /* 呼吸动画 */
+        @keyframes neon-pulse {
+            from {
+                text-shadow: 
+                    0 0 10px var(--primary-color),
+                    0 0 20px var(--primary-color),
+                    0 0 40px var(--primary-color);
+            }
+            to {
+                text-shadow: 
+                    0 0 20px var(--primary-color),
+                    0 0 40px var(--primary-color),
+                    0 0 80px var(--primary-color),
+                    0 0 100px var(--primary-color);
+            }
+        }
+
+        /* 鼠标悬停时的 Glitch 效果结构 */
+        .glitch-title::before,
+        .glitch-title::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-color);
+            clip: rect(0, 0, 0, 0);
+            visibility: hidden;
+        }
+
+        /* 悬停触发 Glitch */
+        .glitch-title:hover {
+            animation: none; /* 停止呼吸动画 */
+            color: var(--primary-color);
+            text-shadow: 
+                3px 3px var(--secondary-color),
+                -3px -3px #ff00c1;
+        }
+
+        .glitch-title:hover::before {
+            visibility: visible;
+            left: -4px;
+            text-shadow: 3px 0 #ff00c1;
+            clip: rect(24px, 550px, 90px, 0);
+            animation: glitch-anim-1 0.5s infinite linear alternate-reverse;
+        }
+
+        .glitch-title:hover::after {
+            visibility: visible;
+            left: 4px;
+            text-shadow: -3px 0 var(--secondary-color);
+            clip: rect(85px, 550px, 140px, 0);
+            animation: glitch-anim-2 0.5s infinite linear alternate-reverse;
+        }
+
+        /* Glitch 动画关键帧 (增加一些随机性) */
+        @keyframes glitch-anim-1 {
+            0% { clip: rect(10px, 9999px, 31px, 0); }
+            20% { clip: rect(65px, 9999px, 90px, 0); }
+            40% { clip: rect(25px, 9999px, 5px, 0); }
+            60% { clip: rect(80px, 9999px, 100px, 0); }
+            80% { clip: rect(15px, 9999px, 40px, 0); }
+            100% { clip: rect(50px, 9999px, 80px, 0); }
+        }
+        @keyframes glitch-anim-2 {
+            0% { clip: rect(90px, 9999px, 100px, 0); }
+            20% { clip: rect(10px, 9999px, 35px, 0); }
+            40% { clip: rect(75px, 9999px, 65px, 0); }
+            60% { clip: rect(30px, 9999px, 45px, 0); }
+            80% { clip: rect(95px, 9999px, 105px, 0); }
+            100% { clip: rect(5px, 9999px, 25px, 0); }
+        }
+
+        /* 副标题 */
+        .subtitle {
+            margin-top: 25px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: clamp(1rem, 2vw, 1.5rem);
+            letter-spacing: 2px;
+            opacity: 0;
+            animation: fade-in 2s ease-out 0.5s forwards;
+            text-shadow: 0 0 5px var(--secondary-color);
+        }
+
+        @keyframes fade-in {
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="canvas-container"></canvas>
+
+    <div class="content">
+        <h1 class="glitch-title" data-text="帕鲁祝大家2026暴富">帕鲁祝大家2026暴富</h1>
+        <p class="subtitle">努力工作 (指使帕鲁)，坐等发财</p>
+    </div>
+
+    <script>
+        /**
+         * Canvas 交互式粒子背景
+         * (JavaScript 部分保持不变，效果依然很棒)
+         */
+        const canvas = document.getElementById('canvas-container');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particlesArray;
+        
+        // 鼠标位置
+        let mouse = {
+            x: null,
+            y: null,
+            radius: (canvas.height/80) * (canvas.width/80)
+        }
+
+        window.addEventListener('mousemove', 
+            function(event) {
+                mouse.x = event.x;
+                mouse.y = event.y;
+            }
+        );
+
+        window.addEventListener('resize',
+            function(){
+                canvas.width = innerWidth;
+                canvas.height = innerHeight;
+                mouse.radius = ((canvas.height/80) * (canvas.height/80));
+                init();
+            }
+        );
+
+        window.addEventListener('mouseout',
+            function(){
+                mouse.x = undefined;
+                mouse.y = undefined;
+            }
+        )
+
+        class Particle {
+            constructor(x, y, directionX, directionY, size, color) {
+                this.x = x;
+                this.y = y;
+                this.directionX = directionX;
+                this.directionY = directionY;
+                this.size = size;
+                this.color = color;
+                this.baseX = x;
+                this.baseY = y;
+                this.isGold = Math.random() > 0.4; // 增加金色粒子的比例
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
+                ctx.fillStyle = this.isGold ? '#FFD700' : '#00f7ff';
+                ctx.fill();
+            }
+
+            update() {
+                if (this.x > canvas.width || this.x < 0) {
+                    this.directionX = -this.directionX;
+                }
+                if (this.y > canvas.height || this.y < 0) {
+                    this.directionY = -this.directionY;
+                }
+
+                let dx = mouse.x - this.x;
+                let dy = mouse.y - this.y;
+                let distance = Math.sqrt(dx*dx + dy*dy);
+
+                // 鼠标吸引效果
+                if (distance < mouse.radius + this.size){
+                    if (mouse.x < this.x && this.x < canvas.width - this.size * 10) {
+                        this.x += 2;
+                    }
+                    if (mouse.x > this.x && this.x > this.size * 10) {
+                        this.x -= 2;
+                    }
+                    if (mouse.y < this.y && this.y < canvas.height - this.size * 10) {
+                        this.y += 2;
+                    }
+                    if (mouse.y > this.y && this.y > this.size * 10) {
+                        this.y -= 2;
+                    }
+                }
+
+                this.x += this.directionX;
+                this.y += this.directionY;
+
+                this.draw();
+            }
+        }
+
+        function init() {
+            particlesArray = [];
+            let numberOfParticles = (canvas.height * canvas.width) / 9000;
+            for (let i = 0; i < numberOfParticles; i++) {
+                let size = (Math.random() * 3) + 1;
+                let x = (Math.random() * ((innerWidth - size * 2) - (size * 2)) + size * 2);
+                let y = (Math.random() * ((innerHeight - size * 2) - (size * 2)) + size * 2);
+                let directionX = (Math.random() * 2) - 1;
+                let directionY = (Math.random() * 2) - 1;
+                let color = '#FFD700';
+                particlesArray.push(new Particle(x, y, directionX, directionY, size, color));
+            }
+        }
+
+        function connect() {
+            let opacityValue = 1;
+            for (let a = 0; a < particlesArray.length; a++) {
+                for (let b = a; b < particlesArray.length; b++) {
+                    let distance = (( particlesArray[a].x - particlesArray[b].x) * (particlesArray[a].x - particlesArray[b].x))
+                    + ((particlesArray[a].y - particlesArray[b].y) * (particlesArray[a].y - particlesArray[b].y));
+                    
+                    if (distance < (canvas.width/7) * (canvas.height/7)) {
+                        opacityValue = 1 - (distance / 20000);
+                        // 连接线也使用金色
+                        ctx.strokeStyle = 'rgba(255, 215, 0,' + opacityValue + ')';
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+                        ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            ctx.clearRect(0, 0, innerWidth, innerHeight);
+
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+            }
+            connect();
+        }
+
+        init();
+        animate();
+
+        // 点击文字特效
+        document.querySelector('.glitch-title').addEventListener('click', function() {
+            // 简单的震动反馈
+            this.animate([
+                { transform: 'translate(0)' },
+                { transform: 'translate(-5px, 5px)' },
+                { transform: 'translate(-5px, -5px)' },
+                { transform: 'translate(5px, 5px)' },
+                { transform: 'translate(5px, -5px)' },
+                { transform: 'translate(0)' }
+            ], {
+                duration: 200,
+                iterations: 1
+            });
+            
+            // 点击时让周围粒子瞬间散开（爆炸效果）
+            particlesArray.forEach(p => {
+                 let dx = mouse.x - p.x;
+                 let dy = mouse.y - p.y;
+                 let distance = Math.sqrt(dx*dx + dy*dy);
+                 if(distance < 300) {
+                     // 给予一个远离鼠标方向的爆发速度
+                     let forceDirectionX = dx / distance;
+                     let forceDirectionY = dy / distance;
+                     p.directionX = -forceDirectionX * 15;
+                     p.directionY = -forceDirectionY * 15;
+                 }
+            });
+            // 恢复正常速度
+            setTimeout(() => {
+                 particlesArray.forEach(p => {
+                    if(Math.abs(p.directionX) > 5) {
+                        p.directionX = (Math.random() * 2) - 1;
+                        p.directionY = (Math.random() * 2) - 1;
+                    }
+                 });
+            }, 800);
+        });
+
+    </script>
+</body>
+</html>
